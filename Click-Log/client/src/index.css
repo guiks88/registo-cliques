@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Deep, rich color palette - Modern Dark/Light hybrid feel */
+  --background: 220 30% 96%;
+  --foreground: 222 47% 11%;
+  
+  /* Primary - Vivid Blue-Indigo */
+  --primary: 230 85% 60%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Secondary - Soft Lavender/Gray */
+  --secondary: 230 20% 92%;
+  --secondary-foreground: 230 40% 20%;
+  
+  /* Accents */
+  --accent: 280 85% 60%; /* Purple accent */
+  --accent-foreground: 0 0% 100%;
+  
+  /* UI Elements */
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --muted: 220 20% 94%;
+  --muted-foreground: 220 20% 40%;
+  --border: 220 20% 90%;
+  --input: 220 20% 90%;
+  --ring: 230 85% 60%;
+  
+  /* Status */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --radius: 1rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight font-bold;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40 transition-colors;
+}
+
+/* Glassmorphism utilities */
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+  
+  .glass-card {
+    @apply bg-white rounded-2xl border border-border/50 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+}
